@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <nav>
+        {% include 'parts/menu.part.html.twig' %}
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        Alejandro Amat Reina
+    </footer>
+{% endblock %}

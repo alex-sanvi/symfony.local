@@ -1,0 +1,12 @@
+<ul>
+    <li><a href="{{ path('app_homepage') }}">Inicio</a></li>
+    <li><a href="{{ path('app_contacto_index') }}">Contactos</a></li>
+    <li><a href="{{ path('app_ciudad_index') }}">Ciudades</a></li>
+    <li><a href="{{ path('app_about') }}">Acerca de</a></li>
+    <li><a href="{{ path('app_register') }}">Registro</a></li>
+    {% if app.user %}
+        <li><a href="{{ path('app_logout') }}">Logout</a></li>
+    {% else %}
+        <li><a href="{{ path('app_login') }}">Login</a></li>
+    {% endif %}
+</ul>

@@ -1,0 +1,28 @@
+{% extends 'layout.html.twig' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+    <h1>Agenda</h1>
+    <a href="{{ path('app_contacto_new') }}">Create new</a>
+    <form action="{{ path('app_homepage') }}" method="post">
+        <input type="text" name="search">
+        <button type="submit">Buscar</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>Nombre</th>
+            <th>Telefono</th>
+            <th>Fecha alta</th>
+            <th>Ciudad</th>
+        </tr>
+        {% for contacto in contactos %}
+            <tr>
+                <td>{{ contacto.nombre }}</td>
+                <td>{{ contacto.telefono }}</td>
+                <td>{{ contacto.fechaAlta | date("d/m/Y H:i:s") }}</td>
+                <td>{{ contacto.ciudad.nombre }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
